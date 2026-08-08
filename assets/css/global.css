@@ -1,0 +1,375 @@
+@font-face {
+    font-family: "PixelFont";
+    src: url("../fonts/Pix32.ttf") format("truetype");
+}
+
+html, body {
+    background-image: url(../img/pixelcafebackground.png);
+    background-size: cover;
+    image-rendering: pixelated;
+    cursor: none;
+    user-select: none;
+    overflow: hidden;
+}
+
+#mouseicon {
+    position: fixed;
+    width: 25px;
+    pointer-events: none;
+    z-index: 9999999999999999999999999999999999999999999999999999999;
+}
+
+#header {
+    position: fixed;
+    text-align: center;
+    font-size: 6vw;
+    width: 60%;
+    height: 20%;
+    left: 20%;
+    top: -4%;
+    font-family: "PixelFont";
+    color: rgb(255, 255, 255);
+    font-weight: bolder;
+    text-shadow: 5px 5px rgb(20, 45, 20);
+    z-index: 90000;
+}
+
+#npc {
+    position: fixed;
+    width: 50%;
+    top: 10%;
+    left: 25%;
+    z-index: 100;
+}
+
+#pb {
+    width: 100%;
+    height: 100%;
+}
+
+#pbt {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 1.6vh;
+    text-align: center;
+    font-size: 3.5vw;
+    font-family: "PixelFont";
+    color: white;
+    text-shadow: 5px 5px rgb(38, 74, 38);
+}
+
+#pbd {
+    position: fixed;
+    width: 30%;
+    height: 20%;
+    left: 35%;
+    top: 70%;
+    z-index: 1000000000;
+    transition: all 0.2s ease;
+}
+
+#paperdiv {
+    position: fixed;
+    width: 30%;
+    left: 3%;
+    top: 15%;
+    rotate: -4deg;
+    transition: all 0.2s ease;
+}
+
+#paper {
+    width: 100%;
+}
+
+#nn {
+    font-family: "PixelFont";
+    position: absolute;
+    z-index: 10;
+    top: 1%;
+    width: 100%;
+    height: 20%;
+    font-size: 3vw;
+    text-align: center;
+    color: #44291a;
+}
+
+#table {
+    position: fixed;
+    width: 101%;
+    height: 40%;
+    background-color: #ab7448;
+    left: -1%;
+    top: 68%;
+    z-index: 9999999;
+}
+
+#table1 {
+    width: 100%;
+    height: 100%;
+}
+
+#pp {
+    position: fixed;
+    left: 70%;
+    top: 30%;
+    width: 25%;
+    z-index: 10000000;
+}
+
+#item {
+    position: absolute;
+    width: 30%;
+    left: 50%;
+    top: 25%;
+    translate: -50% 0%;
+    z-index: 10000;
+}
+
+#settings {
+    position: fixed;
+    width: 5vw;
+    top: 90vh;
+    z-index: 19999990;
+    transition: all 0.2s ease;
+}
+
+#book {
+    position: fixed;
+    width: 5vw;
+    top: 80vh;
+    z-index: 19999990;
+    transition: all 0.2s ease;
+}
+
+#recipediv {
+    position: fixed;
+    z-index: 1000000000;
+    left: 16vw;
+    top: 18vh;
+    visibility: hidden;
+}
+
+#paperrecipe {
+    position: absolute;
+    width: 70vw;
+}
+
+#textrecipe {
+    position: absolute;
+    font-family: "Pixelfont";
+    z-index: 1;
+    left: 4vw;
+    top: 2vh;
+    color: #44291a;
+    font-size: 3vw;
+}
+
+#settingsdiv {
+    position: fixed;
+    z-index: 1000000000;
+    left: 16vw;
+    top: 18vh;
+    visibility: hidden;
+}
+
+#papersettings {
+    position: absolute;
+    width: 70vw;
+}
+
+#textsettings {
+    position: absolute;
+    font-family: "Pixelfont";
+    z-index: 1;
+    left: 4vw;
+    top: 2vh;
+    color: #44291a;
+    font-size: 3vw;
+}
+
+#mutebmusic {
+    position: absolute;
+    z-index: 1;
+    width: 5vw;
+    top: 14vh;
+    left: 5vw;
+    transform-origin: 50% 50%;
+    transition: scale 0.2s ease;
+}
+
+#mutebsounds {
+    position: absolute;
+    z-index: 1;
+    width: 5vw;
+    top: 27vh;
+    left: 5vw;
+    transform-origin: 50% 50%;
+    transition: scale 0.2s ease;
+}
+
+#musictext {
+    position: absolute;
+    z-index: 1;
+    width: 5vw;
+    top: 12vh;
+    left: 12vw;
+    font-family: "PixelFont";
+    color: #44291a;
+    font-size: 3vw;
+}
+
+#soundstext {
+    position: absolute;
+    z-index: 1;
+    width: 5vw;
+    top: 25vh;
+    left: 12vw;
+    font-family: "PixelFont";
+    color: #44291a;
+    font-size: 3vw;
+}
+
+#coin {
+    position: fixed;
+    width: 4vw;
+    left: 95vw;
+    top: 2vh;
+}
+
+#coins {
+    position: fixed;
+    width: 20vw;
+    height: 2vh;
+    left: 74vw;
+    top: 1vh;
+    text-align: right;
+    font-family: "PixelFont";
+    color: white;
+    text-shadow: 2px 2px rgb(12, 44, 16);
+}
+
+#gate {
+    position: fixed;
+    width: 101vw;
+    height: 101vh;
+    left: -1vw;
+    top: -101vh;
+    z-index: 1999999999;
+}
+
+#servicebell {
+    position: fixed;
+    width: 10vw;
+    top: 70vh;
+    left: 22vw;
+    z-index: 10000000;
+}
+
+#note {
+    position: fixed;
+    width: 4vw;
+    top: 70vh;
+    left: 25vw;
+    z-index: 10000001;
+    opacity: 0;
+}
+
+#glass {
+    position: fixed;
+    width: 18vw;
+    top: 40vh;
+    left: 50vw;
+    translate: -50% 10%;
+    z-index: 1000000000;
+    visibility: hidden;
+}
+
+#leafsyrup {
+    position: fixed;
+    width: 7vw;
+    left: 10vw;
+    top: 50vh;
+    z-index: 1000000000;
+    transition: all 0.3s ease;
+    visibility: hidden;
+}
+
+#balls {
+    position: fixed;
+    width: 17vw;
+    left: 10vw;
+    top: 65vh;
+    z-index: 1000000000;
+    transition: all 0.3s ease;
+    visibility: hidden;
+}
+
+#milk {
+    position: fixed;
+    width: 10vw;
+    left: 10vw;
+    top: 65vh;
+    z-index: 1000000000;
+    transition: all 0.3s ease;
+    visibility: hidden;
+}
+
+#whip {
+    position: fixed;
+    width: 7vw;
+    left: 10vw;
+    top: 50vh;
+    z-index: 1000000000;
+    transition: all 0.3s ease;
+    visibility: hidden;
+}
+
+#cream {
+    position: fixed;
+    width: 18vw;
+    left: 50vw;
+    top: 22vh;
+    translate: -50%;
+    transition: all 0.3s ease;
+    visibility: hidden;
+}
+
+#leaf {
+    position: fixed;
+    width: 5vw;
+    left: 10vw;
+    top: 70vh;
+    z-index: 1000000000;
+    visibility: hidden;
+}
+
+/*#iball1 {
+    position: fixed;
+    aspect-ratio: 1/1;
+    width: 2vw;
+    background-color: #1b1616;
+    top: 76vh;
+    left: 45vw;
+    z-index: 100000001;
+}
+
+#iball2 {
+    position: fixed;
+    aspect-ratio: 1/1;
+    width: 2vw;
+    background-color: #1b1616;
+    top: 74vh;
+    left: 53vw;
+    z-index: 100000001;
+}
+
+#iball3 {
+    position: fixed;
+    aspect-ratio: 1/1;
+    width: 2vw;
+    background-color: #1b1616;
+    top: 68vh;
+    left: 47vw;
+    z-index: 100000001;
+}*/
