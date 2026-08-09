@@ -373,3 +373,112 @@ html, body {
     left: 47vw;
     z-index: 100000001;
 }*/
+
+#unlockdiv {
+    position: fixed;
+    left: -1vw;
+    top: -1vh;
+    width: 101vw;
+    height: 101vh;
+    background-color: black;
+    z-index: 1000000000;
+
+    visibility: hidden;
+}
+
+#iconunlock {
+    position: absolute;
+    width: 10vw;
+    left: 50vw;
+    top: 50vh;
+    translate: -50% -50%;
+}
+
+#unlockb {
+    position: fixed;
+    left: 50vw;
+    top: 75vh;
+    width: 22.5vw;
+    height: 15vh;
+    translate: -50%;
+    transition: scale 0.2s ease;
+}
+
+#uimg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+#ut {
+    position: absolute;
+    font-family: "PixelFont";
+    font-size: 4vw;
+    height: 100%;
+    width: 100%;
+    left: 5.5vw;
+    top: -2vh;
+    color: white;
+    text-shadow: 3px 3px rgb(20, 45, 20);
+    z-index: 1;
+}
+
+#cup {
+    position: fixed;
+    width: 18vw;
+    top: 60vh;
+    left: 50vw;
+    translate: -50% 10%;
+    z-index: 1000000000;
+    visibility: hidden;
+}
+
+#waterboiler {
+    position: fixed;
+    width: 18vw;
+    top: 40vh;
+    left: 80vw;
+    translate: -50% 10%;
+    z-index: 1000000000;
+    transition: all 0.3s ease;
+    visibility: hidden;
+}
+
+#boilprogress {
+    position: fixed;
+    background-color: #0b0705;
+    width: 2vw;
+    height: 25vh;
+    left: 92vw;
+    top: 51vh;
+    z-index: 1000000000;
+    visibility: hidden;
+}
+
+#bpf {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    height: 0%;
+    background-color: #389a35;
+}
+
+#leafherbs {
+    position: fixed;
+    width: 5vw;
+    left: 10vw;
+    top: 70vh;
+    z-index: 1000000000;
+    visibility: hidden;
+}
+
+#spoon {
+    position: fixed;
+    rotate: -90deg;
+    width: 5vw;
+    top: 60vh;
+    z-index: 1000000000;
+    left: 10vw;
+    visibility: hidden;
+    transition: rotate 0.3s ease;
+}

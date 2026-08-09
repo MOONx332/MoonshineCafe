@@ -13,6 +13,17 @@ let paperdiv = document.getElementById("paperdiv")
 
 let note = document.getElementById("note")
 
+let cup = document.getElementById("cup")
+let wb = document.getElementById("waterboiler")
+let boilp = document.getElementById("boilprogress")
+let bpf = document.getElementById("bpf")
+
+let lh = document.getElementById("leafherbs")
+let lhgrab = false
+
+let wbcb = false
+let boildone = false
+
 let sb = document.getElementById("settings")
 let sdiv = document.getElementById("settingsdiv")
 let spaper = document.getElementById("papersettings")
@@ -24,12 +35,20 @@ let bookdiv = document.getElementById("recipediv")
 
 let booko = false
 
+let clicklsc = false
+
 let glass = document.getElementById("glass")
 let leafsyrup = document.getElementById("leafsyrup")
 
 let nn = document.getElementById("nn")
 
 let npc = document.getElementById("npc")
+
+let spoon = document.getElementById("spoon")
+
+let spoongrab = false
+let spoonprogress = 0
+let spoondone = false
 
 let whip = document.getElementById("whip")
 let cream = document.getElementById("cream")
@@ -47,6 +66,8 @@ let syr = document.getElementById("syr")
 let pour = document.getElementById("pour")
 let coinsound = document.getElementById("coinsound")
 let whipcreams = document.getElementById("whipcreams")
+let done = document.getElementById("done")
+let boiling = document.getElementById("boilingwater")
 
 let servicebell = document.getElementById("servicebell")
 
@@ -70,6 +91,12 @@ let fill
 let ballfollow = false
 
 let leafpickup
+
+let unlockdiv = document.getElementById("unlockdiv")
+let iconunlock = document.getElementById("iconunlock")
+let unlockb = document.getElementById("unlockb")
+let uimg = document.getElementById("uimg")
+let ut = document.getElementById("ut")
 
 let mutemb = document.getElementById("mutebmusic")
 let mutesb = document.getElementById("mutebsounds")
@@ -99,6 +126,8 @@ if (mutes === "false") {
     syr.volume = 1
     whipcreams.volume = 1
     coinsound.volume = 1
+    done.volume = 1
+    boiling.volume = 1
 
     mutesb.src = "assets/img/pixelsoundbutton.png"
 } else {
@@ -112,6 +141,8 @@ if (mutes === "false") {
     syr.volume = 0
     whipcreams.volume = 0
     coinsound.volume = 0
+    done.volume = 0
+    boiling.volume = 0
 
     mutesb.src = "assets/img/pixelmutedbutton2.png"
 }
@@ -206,6 +237,7 @@ document.addEventListener("mousemove", move)
 //leafsyrup.addEventListener("mousedown", lsd)
 leafsyrup.addEventListener("click", lsc)
 
+
 function touch(ele1, ele2) {
     let a = ele1.getBoundingClientRect()
     let b = ele2.getBoundingClientRect()
@@ -231,7 +263,7 @@ let menu = {
 
     leaftea: {
         name: "Leaf tea",
-        icon: "assets/img/pixelleaftea.png"
+        icon: "assets/img/pixelleafteav2.png"
     },
 
     grassydelight: {
@@ -243,7 +275,7 @@ let menu = {
 let unlockedmenu = localStorage.getItem("UnlockedMenuSave")
 unlockedmenu = JSON.parse(unlockedmenu)
 if (unlockedmenu === null) {
-    unlockedmenu = ["leafboba", "leafboba"]
+    unlockedmenu = ["leafboba"]
 
     localStorage.setItem("UnlockedMenuSave", JSON.stringify(unlockedmenu))
 }
@@ -302,6 +334,41 @@ let level = Number(localStorage.getItem("LevelSave")) || 1
 let plrlevel = Number(localStorage.getItem("PlrLevelSave")) || 1
 
 pbt.innerText = "PLAY - LEVEL " + level
+
+if (level >= 10 && !unlockedmenu.includes("leaftea")) {
+    openUnlockFor("leaftea")
+}
+
+function unlock(uitem) {
+    unlockedmenu.push(uitem)
+    localStorage.setItem("UnlockedMenuSave", JSON.stringify(unlockedmenu))
+
+    setTimeout(() => {
+        unlockdiv.style.visibility = "hidden"
+    }, 200);
+    
+}
+
+function openUnlockFor(uitem) {
+    let i = menu[uitem]
+
+    iconunlock.src = i.icon
+    iconunlock.style.left = "50vw"
+    iconunlock.style.top = "50vh"
+    iconunlock.style.translate = "-50% -50%"
+
+    unlockdiv.style.visibility = "visible"
+}
+
+function teaBagStep() {
+    lh.style.visibility = "visible"
+    lh.style.opacity = 1
+}
+
+function spoonStep() {
+    spoon.style.visibility = "visible"
+    spoon.style.opacity = 1
+}
 
 function leafStep() {
     leaf.style.visibility = "visible"
@@ -398,8 +465,15 @@ function launchLevel() {
         glass.style.visibility = "visible"
         leafsyrup.style.visibility = "visible"
     }
+    
+    if (want === "leaftea") {
+        cup.style.visibility = "visible"
+        wb.style.visibility = "visible"
+    }
+
     }, 1800);
 
+    
     
 }
 
@@ -417,16 +491,48 @@ function closeGame(money) {
     header.style.visibility = "visible"
     decor.style.visibility = "visible"
     npc.style.visibility = "visible"
-    fill.remove()
-    document.getElementById("iball1").remove()
-    document.getElementById("iball2").remove()
-    document.getElementById("iball3").remove()
+    note.style.visibility = "visible"
+    spoon.style.visibility = "hidden"
+    lh.style.visibility = "hidden"
+    cup.style.visibility = "hidden"
+    let i1 = fill
+    let i2 = document.getElementById("iball1")
+    let i3 = document.getElementById("iball2")
+    let i4 = document.getElementById("iball3")
+
+    if (i1) {
+        i1.remove()
+    }
+
+    if (i2) {
+        i2.remove()
+    }
+
+    if (i3) {
+        i3.remove()
+    }
+
+    if (i4) {
+        i4.remove()
+    }
+
     milk.style.opacity = 1
     balls.style.opacity = 1
     whip.style.opacity = 1
     leafsyrup.style.opacity = 1
     leaf.style.opacity = 1
     cream.style.opacity = 1
+    wb.style.opacity = 1
+    spoon.style.top = "60vh"
+    spoon.style.left = "10vw"
+    spoon.style.rotate = "-90deg"
+    lh.style.top = "70vh"
+    lh.style.left = "10vw"
+
+    spoonprogress = 0
+
+    leaf.style.top = "70vh"
+    leaf.style.left = "10vw"
 
     want = unlockedmenu[Math.floor(Math.random() * unlockedmenu.length)]
     localStorage.setItem("WantSave", want)
@@ -446,19 +552,33 @@ function closeGame(money) {
     //
     nn.innerText = name.toUpperCase() + " WANTS THIS"
 
+    clicklsc = false
+    ballsprogress = 0
+
     level = level + 1
     localStorage.setItem("LevelSave", level)
     pbt.innerText = "PLAY - LEVEL " + level
 
+    wbcb = false
+    boildone = false
+
     setTimeout(() => {
         coins += money
         localStorage.setItem("CoinsSave", coins)
+
+        spoondone = false
 
         coinsound.play()
 
         setTimeout(() => {
             noteplay()
         }, 200);
+
+        setTimeout(() => {
+            if (level === 10 && !unlockedmenu.includes("leaftea")) {
+                openUnlockFor("leaftea")
+            }
+        }, 400);
     }, 800);
     
 }
@@ -550,6 +670,8 @@ function mutesounds() {
         syr.volume = 0
         whipcreams.volume = 0
         coinsound.volume = 0
+        done.volume = 0
+        boiling.volume = 0
 
         mutesb.src = "assets/img/pixelmutedbutton2.png"
     } else {
@@ -565,6 +687,8 @@ function mutesounds() {
         syr.volume = 1
         whipcreams.volume = 1
         coinsound.volume = 1
+        done.volume = 1
+        boiling.volume = 1
 
         mutesb.src = "assets/img/pixelsoundbutton.png"
     }
@@ -640,7 +764,113 @@ whip.addEventListener("click", function() {
 })
 
 npc.addEventListener("click", function() {
+    meow.currentTime = 0
     meow.play()
+})
+
+wb.addEventListener("click", function() {
+    if (wbcb === false) {
+        wbcb = true
+        boiling.play()
+        boilp.style.visibility = "visible"
+        bpf.animate([
+            {top: bpf.style.top, height: bpf.style.height},
+            {top: "0%", height: "100%"}
+        ], {
+            duration: 5000,
+            easing: "ease",
+            fill: "forwards"
+        })
+
+        setTimeout(() => {
+            boiling.pause()
+            boiling.currentTime = 0
+            done.play()
+            boildone = true
+        }, 5000);
+    }
+
+    if (boildone === true) {
+        wb.style.top = "10vh"
+        wb.style.left = "57vw"
+        wb.style.rotate = "-90deg"
+
+        boilp.style.visibility = "hidden"
+        bpf.style.top = "100%"
+        bpf.style.height = "0%"
+
+        setTimeout(() => {
+            pour.play()
+            let i = document.createElement("div")
+            i.id = "boilingwaterliquid"
+            i.style.position = "fixed"
+            i.style.width = "2vw"
+            i.style.backgroundColor = "#62a2ab"
+            i.style.opacity = 0.5
+            i.style.top = "48vh"
+            i.style.left = "50vw"
+            i.style.translate = "-50%"
+            i.style.zIndex = 999999999
+            document.body.appendChild(i)
+            i.animate([
+                {height: "0vh"},
+                {height: "25vh"}
+            ], {
+                duration: 600,
+                easing: "ease",
+                fill: "forwards"
+            })
+
+            setTimeout(() => {
+                fill = document.createElement("div")
+                fill.style.position = "fixed"
+                fill.style.backgroundColor = "#62a2ab"
+                fill.style.width = "7vw"
+                fill.style.height = "5vh"
+                fill.style.opacity = 0
+                fill.style.left = "50vw"
+                fill.style.top = "67.5vh"
+                fill.style.translate = "-50%"
+                fill.style.zIndex = 1999999999
+                document.body.appendChild(fill)
+
+                fill.animate([
+                    {opacity: 0},
+                    {opacity: 0.5}
+                ], {
+                    duration: 600,
+                    easing: "ease",
+                    fill: "forwards"
+                })
+
+                setTimeout(() => {
+                    document.getElementById("boilingwaterliquid").remove()
+                    wb.style.top = "40vh"
+                    wb.style.left = "80vw"
+                    wb.style.translate = "-50% -10%"
+                    wb.style.rotate = "0deg"
+
+                    setTimeout(() => {
+                        wb.style.visibility = "hidden"
+                        wb.style.opacity = 0
+
+                        teaBagStep()
+                    }, 400);
+                }, 700);
+            }, 600);
+            
+        }, 400);
+    }
+})
+
+spoon.addEventListener("mousedown", function() {
+    spoongrab = true
+    spoon.style.rotate = "0deg"
+})
+
+spoon.addEventListener("mouseup", function() {
+    spoongrab = false
+    spoon.style.rotate = "-90deg"
 })
 
 function servicebellc() {
@@ -812,6 +1042,50 @@ function move(e) {
         leaf.style.top = e.clientY + "px"
         leaf.style.translate = "-50% -50%"
     }
+
+    if (lhgrab === true) {
+        lh.style.left = e.clientX + "px"
+        lh.style.top = e.clientY + "px"
+        lh.style.translate = "-50% -50%"
+    }
+
+    if (spoongrab === true) {
+        spoon.style.left = e.clientX + "px"
+        spoon.style.top = e.clientY + "px"
+        spoon.style.translate = "-50% -20%"
+
+        if (touch(spoon, cup)) {
+            spoonprogress = spoonprogress + 1
+        }
+
+        if (spoonprogress >= 100) {
+            if (spoondone === false) {
+                spoondone = true
+                spoongrab = false
+            gate.animate([
+                {top: "-101vh"},
+                {top: "-1vh"}
+            ], {
+                duration: 600,
+                easing: "ease",
+                fill: "forwards"
+            })
+            setTimeout(function() {
+                closeGame(350)
+                gate.animate([
+                {top: "-1vh"},
+                {top: "-101vh"}
+            ], {
+                duration: 600,
+                easing: "ease",
+                fill: "forwards"
+            })
+            }, 2000);
+
+            }
+            
+        }
+    }
 }
 
 function down() {
@@ -894,8 +1168,6 @@ function up() {
     //leafsyrup.style.top = "70vh"
     //leafsyrup.style.left = "10vw"
 //}
-
-let clicklsc = false
 
 function lsc() {
     if (clicklsc === true) {return}
@@ -994,6 +1266,59 @@ function lsc() {
 
     }, 400);
 }
+
+unlockb.addEventListener("click", function() {
+    if (level >= 10) {
+        if (!unlockedmenu.includes("leaftea")) {
+            unlock("leaftea")
+
+            shine.play()
+
+            unlockdiv.style.visibility = "hidden"
+        }
+    }
+})
+
+unlockb.addEventListener("mouseenter", function() {
+    unlockb.style.scale = 1.1
+})
+
+unlockb.addEventListener("mouseleave", function() {
+    unlockb.style.scale = 1
+})
+
+unlockb.addEventListener("mousedown", function() {
+    unlockb.style.scale = 0.9
+})
+
+unlockb.addEventListener("mouseup", function() {
+    unlockb.style.scale = 1.1
+})
+
+lh.addEventListener("mousedown", function() {
+    lhgrab = true
+})
+
+lh.addEventListener("mouseup", function() {
+    lhgrab = false
+
+    if (touch(lh, cup)) {
+        lh.style.visibility = "hidden"
+
+        fill.animate([
+            {backgroundColor: fill.style.backgroundColor},
+            {backgroundColor: "#389a35"}
+        ], {
+            duration: 400,
+            easing: "ease",
+            fill: "forwards"
+        })
+
+        setTimeout(() => {
+            spoonStep()
+        }, 600);
+    }
+})
 
 setTimeout(function() {
     bm.play()
