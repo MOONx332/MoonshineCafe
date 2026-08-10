@@ -1327,4 +1327,6 @@ setTimeout(function() {
 setInterval(function() {
     coint.innerText = coins 
     pbt.innerText = "PLAY - LEVEL " + level 
+
+    bm.play()
 }, 100);
