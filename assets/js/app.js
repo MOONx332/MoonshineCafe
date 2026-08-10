@@ -68,6 +68,7 @@ let coinsound = document.getElementById("coinsound")
 let whipcreams = document.getElementById("whipcreams")
 let done = document.getElementById("done")
 let boiling = document.getElementById("boilingwater")
+let stir = document.getElementById("stir")
 
 let servicebell = document.getElementById("servicebell")
 
@@ -128,6 +129,7 @@ if (mutes === "false") {
     coinsound.volume = 1
     done.volume = 1
     boiling.volume = 1
+    stir.volume = 1
 
     mutesb.src = "assets/img/pixelsoundbutton.png"
 } else {
@@ -143,6 +145,7 @@ if (mutes === "false") {
     coinsound.volume = 0
     done.volume = 0
     boiling.volume = 0
+    stir.volume = 0
 
     mutesb.src = "assets/img/pixelmutedbutton2.png"
 }
@@ -572,6 +575,7 @@ function closeGame(money) {
 
         setTimeout(() => {
             noteplay()
+            bell.play()
         }, 200);
 
         setTimeout(() => {
@@ -672,6 +676,7 @@ function mutesounds() {
         coinsound.volume = 0
         done.volume = 0
         boiling.volume = 0
+        stir.volume = 0
 
         mutesb.src = "assets/img/pixelmutedbutton2.png"
     } else {
@@ -689,6 +694,7 @@ function mutesounds() {
         coinsound.volume = 1
         done.volume = 1
         boiling.volume = 1
+        stir.volume = 1
 
         mutesb.src = "assets/img/pixelsoundbutton.png"
     }
@@ -1056,12 +1062,20 @@ function move(e) {
 
         if (touch(spoon, cup)) {
             spoonprogress = spoonprogress + 1
+            stir.play()
+        } else {
+            stir.pause()
+            stir.currentTime = 0
         }
 
-        if (spoonprogress >= 100) {
+        if (spoonprogress >= 500) {
             if (spoondone === false) {
                 spoondone = true
                 spoongrab = false
+
+                stir.pause()
+                stir.currentTime = 0
+                
             gate.animate([
                 {top: "-101vh"},
                 {top: "-1vh"}
@@ -1072,6 +1086,7 @@ function move(e) {
             })
             setTimeout(function() {
                 closeGame(350)
+
                 gate.animate([
                 {top: "-1vh"},
                 {top: "-101vh"}
